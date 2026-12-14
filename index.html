@@ -6,7 +6,7 @@
 <title>Máquina de Histórias · Agency Machine</title>
 <meta name="description" content="Histórias reais de alunos do Agency Machine, contadas por eles. Procure alguém parecido com você e aperte o play.">
 <meta name="robots" content="noindex">
-<meta name="site-versao" content="historias-galeria-v1">
+<meta name="site-versao" content="historias-galeria-v2-leve">
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Máquina de Histórias · Agency Machine">
@@ -92,10 +92,10 @@ p{text-wrap:pretty}
 .palco.puxando{cursor:grabbing}
 .palco::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
   background:radial-gradient(75% 70% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
-.mundo{position:absolute;left:50%;top:calc(50% - 34px);width:0;height:0;transform-style:preserve-3d}
+.mundo{position:absolute;z-index:1;left:50%;top:calc(50% - 34px);width:0;height:0} /* cada carta leva a própria perspectiva: sem contexto 3D compartilhado, a placa de vídeo não precisa ordenar 75 planos */
 .carta{position:absolute;left:0;top:0;width:var(--cw,150px);aspect-ratio:9/16;margin-left:calc(var(--cw,150px) / -2);margin-top:calc(var(--cw,150px) * -0.8889);
   border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity;cursor:pointer;padding:0;
-  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 20px 50px -20px rgba(0,0,0,.9)}
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 12px 22px -12px rgba(0,0,0,.85)}
 .carta__m,.cap__m{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:#1a1612}
 .carta img,.cap img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 .carta::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 2px var(--laranja);opacity:0;transition:opacity .25s}
@@ -126,7 +126,7 @@ p{text-wrap:pretty}
 .legenda>*:first-child:not(.grande){margin-top:0}
 .legenda.so-dica{left:50%;right:auto;bottom:128px;translate:-50% 0;width:min(560px,calc(100vw - 32px));text-align:center;padding:0!important;background:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:0 1px 12px rgba(0,0,0,.9)}
 .palco[data-vista="mural"] .legenda:not(.so-dica){left:50%;top:84px;bottom:auto;translate:-50% 0;width:min(640px,calc(100vw - 32px));text-align:center}
-.legenda:not(:empty){padding:16px 18px;border-radius:18px;background:rgba(14,12,10,.62);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
+.legenda:not(:empty){padding:16px 18px;border-radius:18px;background:rgba(14,12,10,.88);border:1px solid rgba(255,255,255,.1)}
 .palco[data-vista="anel"] .legenda{background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0}
 .legenda__n{font-size:12px;color:var(--laranja)}
 .legenda__linha{margin-top:8px;font-size:15px;color:var(--texto-2);line-height:1.4}
@@ -144,11 +144,11 @@ p{text-wrap:pretty}
 .chips::-webkit-scrollbar{display:none}
 @media (max-width:899px){.hud .chips{-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}}
 .chip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--texto-2);
-  background:rgba(20,18,16,.55);border:1px solid var(--linha);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .2s,color .2s,border-color .2s}
+  background:rgba(20,18,16,.9);border:1px solid var(--linha);transition:background .2s,color .2s,border-color .2s}
 .chip:hover{color:var(--texto);border-color:rgba(255,255,255,.3)}
 .chip[aria-pressed="true"]{background:var(--texto);color:#0a0a0a;border-color:transparent;font-weight:700}
-.vistas{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(24,21,18,.55);border:1px solid rgba(255,255,255,.14);
-  backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 18px 40px -18px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08)}
+.vistas{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(24,21,18,.92);border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08)}
 .vista{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:600;color:var(--texto-2);transition:background .25s,color .25s}
 .vista svg{width:18px;height:18px;flex:none}
 .vista:hover{color:var(--texto)}
@@ -777,7 +777,8 @@ const Palco=(()=>{
     return {h,el:b,box:b.firstChild,cur:{x:0,y:0,z:-2600,ry:0,rx:0,rz:0,s:.6,o:0},espera:0,k:h.i,vis:true,ult:"",ultO:-1,r1:rnd(h.i*7+1),r2:rnd(h.i*13+5),r3:rnd(h.i*29+11)};
   });
   let visiveis=cartas.slice();
-  function medir(){VW=innerWidth;VH=innerHeight;mob=VW<900;CW=mob?clamp(VW*.24,78,110):clamp(VW*.105,120,190);palco.style.setProperty("--cw",CW+"px")}
+  let PERS=900;
+  function medir(){palco.style.perspective="";PERS=parseFloat(getComputedStyle(palco).perspective)||900;palco.style.perspective="none";VW=innerWidth;VH=innerHeight;mob=VW<900;CW=mob?clamp(VW*.24,78,110):clamp(VW*.105,120,190);palco.style.setProperty("--cw",CW+"px");if(typeof liga==="function")liga()}
   medir();
   function reordenar(stagger){
     visiveis=cartas.filter(c=>S.filtro==="Todas"||c.h.filtro===S.filtro);
@@ -786,6 +787,7 @@ const Palco=(()=>{
     contaEl.textContent=visiveis.length;
     const agora=performance.now();
     if(stagger&&!reduz)cartas.forEach(c=>c.espera=agora+(c.vis?c.k:visiveis.length+c.r1*20)*(mob?9:7));
+    if(typeof liga==="function")liga();
   }
   reordenar(false);
 
@@ -799,10 +801,10 @@ const Palco=(()=>{
     }
     if(S.fase==="leque"||S.vista==="anel"){
       const R=mob?Math.min(VW*.37,VH*.25):Math.min(VW*.34,VH*.3);
-      const rot=(S.fase==="leque"?0:S.p*TAU*.9+S.drag*.004+S.t*.05);
+      const rot=(S.fase==="leque"?0:S.p*TAU*.9+S.drag*.004);
       const a=k/n*TAU+rot-Math.PI/2;
       const r=R*(quente?1.13:1);
-      return {x:Math.cos(a)*r,y:Math.sin(a)*r,z:k*.6+(quente?90:0)+Math.sin(a*2+S.t)*10,ry:0,rx:0,rz:a*180/Math.PI+90,s:(R*(n>40?.42:.5))/CW*(quente?1.3:1),o:1};
+      return {x:Math.cos(a)*r,y:Math.sin(a)*r,z:k*.6+(quente?90:0)+Math.sin(a*2)*10,ry:0,rx:0,rz:a*180/Math.PI+90,s:(R*(n>40?.42:.5))/CW*(quente?1.3:1),o:1};
     }
     if(S.vista==="corredor"){
       const lanes=mob?4:6,rows=lanes/2,gap=CW*1.75;
@@ -850,10 +852,10 @@ const Palco=(()=>{
     const mx=S.mx,my=S.my;
     if(S.fase!=="pronto")return "";
     switch(S.vista){
-      case "corredor":return `rotateY(${mx*-7}deg) rotateX(${my*4}deg)`;
-      case "anel":return `rotateX(${my*-14}deg) rotateY(${mx*16}deg)`;
-      case "nuvem":return `rotateY(${mx*-12}deg) rotateX(${my*7}deg)`;
-      default:return `rotateY(${mx*5}deg) rotateX(${my*-4}deg)`;
+      case "corredor":return `rotateY(${(mx*-7).toFixed(2)}deg) rotateX(${(my*4).toFixed(2)}deg) `;
+      case "anel":return `rotateX(${(my*-14).toFixed(2)}deg) rotateY(${(mx*16).toFixed(2)}deg) `;
+      case "nuvem":return `rotateY(${(mx*-12).toFixed(2)}deg) rotateX(${(my*7).toFixed(2)}deg) `;
+      default:return `rotateY(${(mx*5).toFixed(2)}deg) rotateX(${(my*-4).toFixed(2)}deg) `;
     }
   }
 
@@ -873,34 +875,46 @@ const Palco=(()=>{
   function atualizaLegenda(){const html=legendaAtual();if(html!==ultLegenda){legenda.innerHTML=html;ultLegenda=html;legenda.classList.toggle("so-dica",S.hover<0&&S.vista!=="anel")}}
 
   /* ---- laço de animação (só roda com o palco na tela) ---- */
-  let ultimo=performance.now(),rodando=false,naTela=true,rafId=0,pausaCinema=false;
+  var ultimo=performance.now(),rodando=false,naTela=true,rafId=0,pausaCinema=false,parado=0,ultMundo="";
   function quadro(now){
     const dt=Math.min(64,now-ultimo);ultimo=now;S.t+=dt/1000;
     const r=trilho.getBoundingClientRect();
     S.p=clamp(-r.top/Math.max(1,r.height-VH),0,1);
     if(!S.puxando){S.drag+=S.dragV*dt/16.67;S.dragV*=Math.pow(.93,dt/16.67);if(Math.abs(S.dragV)<.01)S.dragV=0}
-    S.mx=lerp(S.mx,S.mxA,.05);S.my=lerp(S.my,S.myA,.05);
+    S.mx=Math.abs(S.mxA-S.mx)<.002?S.mxA:lerp(S.mx,S.mxA,.05);S.my=Math.abs(S.myA-S.my)<.002?S.myA:lerp(S.my,S.myA,.05);
     const f=reduz?1:1-Math.pow(1-(S.fase==="pronto"?.09:.075),dt/16.67);
+    const ch=(v,a,lim)=>Math.abs(a-v)<lim?a:lerp(v,a,f); /* perto do alvo, encaixa (assim o laço consegue parar) */
+    let mexeu=S.puxando||S.dragV!==0;
+    const mt=mundoTransform();if(mt!==ultMundo){ultMundo=mt;mexeu=true}
     for(const c of cartas){
-      if(now<c.espera)continue;
+      if(now<c.espera){mexeu=true;continue}
       const a=alvo(c),u=c.cur;
-      u.x=lerp(u.x,a.x,f);u.y=lerp(u.y,a.y,f);u.z=lerp(u.z,a.z,f);u.s=lerp(u.s,a.s,f);u.o=lerp(u.o,a.o,f);
-      u.ry=lerp(u.ry,a.ry,f);u.rx=lerp(u.rx,a.rx,f);
-      let drz=a.rz-u.rz;drz=mod(drz+180,360)-180;u.rz+=drz*f;
-      const o=u.o<.01?0:Math.round(u.o*100)/100;
-      if(o!==c.ultO){c.el.style.opacity=o;c.el.style.visibility=o===0?"hidden":"visible";c.el.style.pointerEvents=(o<.25||!c.vis)?"none":"auto";c.ultO=o}
+      u.x=ch(u.x,a.x,.3);u.y=ch(u.y,a.y,.3);u.z=ch(u.z,a.z,.3);u.s=ch(u.s,a.s,.002);u.o=ch(u.o,a.o,.01);
+      u.ry=ch(u.ry,a.ry,.05);u.rx=ch(u.rx,a.rx,.05);
+      let drz=a.rz-u.rz;drz=mod(drz+180,360)-180;u.rz=Math.abs(drz)<.05?u.rz+drz:u.rz+drz*f;
+      const o=u.o<.01?0:Math.round(u.o*50)/50;
+      if(o!==c.ultO){
+        mexeu=true;c.el.style.opacity=o;
+        const vis=o===0?"hidden":"visible",pe=(o<.25||!c.vis)?"none":"auto";
+        if(vis!==c.ultV){c.el.style.visibility=vis;c.ultV=vis}
+        if(pe!==c.ultP){c.el.style.pointerEvents=pe;c.ultP=pe}
+        c.ultO=o}
       if(o===0)continue;
-      const tr=`translate3d(${u.x.toFixed(1)}px,${u.y.toFixed(1)}px,${u.z.toFixed(1)}px) rotateY(${u.ry.toFixed(2)}deg) rotateX(${u.rx.toFixed(2)}deg) rotateZ(${u.rz.toFixed(2)}deg) scale(${u.s.toFixed(3)})`;
-      if(tr!==c.ult){c.el.style.transform=tr;c.ult=tr}
+      const zi=2000+Math.round(u.z/4);if(zi!==c.ultZ){c.el.style.zIndex=zi;c.ultZ=zi}
+      const tr=`translateY(34px) perspective(${PERS}px) translateY(-34px) ${mt}translate3d(${u.x.toFixed(1)}px,${u.y.toFixed(1)}px,${u.z.toFixed(1)}px) rotateY(${u.ry.toFixed(1)}deg) rotateX(${u.rx.toFixed(1)}deg) rotateZ(${u.rz.toFixed(1)}deg) scale(${u.s.toFixed(3)})`;
+      if(tr!==c.ult){c.el.style.transform=tr;c.ult=tr;mexeu=true}
     }
-    mundo.style.transform=mundoTransform();
+
     abertura.style.opacity=(S.vista==="corredor"&&S.fase==="pronto")?(1-sstep(.015,.075,S.p)).toFixed(3):0;
     abertura.style.visibility=abertura.style.opacity==="0"?"hidden":"visible";
     legenda.style.opacity=(S.vista==="corredor"&&S.p<.06&&S.hover<0)?0:1;
     atualizaLegenda();
+    parado=mexeu?0:parado+1;
+    if(parado>20){rodando=false;return} /* nada se mexe: dorme até a próxima rolagem, mouse ou clique */
     if(rodando)rafId=requestAnimationFrame(quadro);
   }
-  function liga(){if(rodando||!naTela||document.hidden||pausaCinema)return;rodando=true;ultimo=performance.now();rafId=requestAnimationFrame(quadro)}
+  function liga(){parado=0;if(rodando||!naTela||document.hidden||pausaCinema)return;rodando=true;ultimo=performance.now();rafId=requestAnimationFrame(quadro)}
+  addEventListener("scroll",liga,{passive:true});
   function desliga(){rodando=false;cancelAnimationFrame(rafId)}
   document.addEventListener("cinema:abre",()=>{pausaCinema=true;desliga()});
   document.addEventListener("cinema:fecha",()=>{pausaCinema=false;liga()});
@@ -915,10 +929,11 @@ const Palco=(()=>{
     S.fase="pilha";
     setTimeout(()=>{S.fase="leque";reordenar(true)},650);
     setTimeout(()=>{S.fase="pronto";reordenar(true);palco.classList.remove("intro")},1900);
+    liga();
   }
 
   /* ---- mouse, arrastar e clique ---- */
-  addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;S.mxA=(e.clientX/VW-.5)*2;S.myA=(e.clientY/VH-.5)*2},{passive:true});
+  addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||!naTela)return;S.mxA=(e.clientX/VW-.5)*2;S.myA=(e.clientY/VH-.5)*2;liga()},{passive:true});
   let px=0,py=0,pid=null,tot=0;
   palco.addEventListener("pointerdown",e=>{if(e.target.closest(".hud"))return;pid=e.pointerId;px=e.clientX;py=e.clientY;tot=0;S.arrastou=false;S.dragV=0;
     if(e.pointerType==="mouse"){S.puxando=true;palco.classList.add("puxando")}});
@@ -932,13 +947,13 @@ const Palco=(()=>{
     if(!S.puxando)return;
     px=e.clientX;py=e.clientY;tot+=Math.abs(dx);
     if(tot>6){S.arrastou=true;if(S.hover>=0)sai(cartas[S.hover])}
-    S.drag+=dx;S.dragV=dx;
+    S.drag+=dx;S.dragV=dx;liga();
   },{passive:true});
   const solta=e=>{if(pid!==e.pointerId)return;pid=null;S.puxando=false;palco.classList.remove("puxando");setTimeout(()=>S.arrastou=false,80)};
   addEventListener("pointerup",solta);addEventListener("pointercancel",solta);
 
-  function entra(c){if(S.arrastou||S.puxando||!temMouse||!c.vis)return;S.hover=c.h.i;c.el.classList.add("foco");Previa.mostrar(c.box,c.h)}
-  function sai(c){if(S.hover===c.h.i)S.hover=-1;c.el.classList.remove("foco");Previa.esconder(c.box)}
+  function entra(c){if(S.arrastou||S.puxando||!temMouse||!c.vis)return;S.hover=c.h.i;liga();c.el.classList.add("foco");Previa.mostrar(c.box,c.h)}
+  function sai(c){if(S.hover===c.h.i)S.hover=-1;liga();c.el.classList.remove("foco");Previa.esconder(c.box)}
   cartas.forEach(c=>{
     c.el.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")entra(c)});
     c.el.addEventListener("pointerleave",()=>sai(c));
